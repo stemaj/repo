@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.stemaj" name="Stemajs Repo" version="1.0.0" provider-name="stemaj">
+    <requires>
+        <import addon="xbmc.addon" version="17.9.910"/>
+    </requires>
+    <extension point="xbmc.addon.repository" name="Stemajs Repo">
+        <dir>
+            <info compressed="false">https://stemaj.github.io/repo/addons.xml</info>
+            <checksum>https://stemaj.github.io/repo/addons.xml.md5</checksum>
+            <datadir zip="true">https://stemaj.github.io/repo/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="de_DE">Stemajs Addons</summary>
+        <summary lang="en_GB">Stemaj's add-ons</summary>
+        <description lang="de_DE">Repository für die Kodi-Addons von stemaj.</description>
+        <description lang="en_GB">Repository for stemaj's Kodi add-ons.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
