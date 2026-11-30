@@ -5,8 +5,9 @@ Kodi-Addon-Repository, ausgeliefert über GitHub Pages: <https://stemaj.github.i
 ## Installation
 
 1. ZIP herunterladen: <https://stemaj.github.io/repo/repository.stemaj/repository.stemaj-1.0.1.zip>
-2. In Kodi: *Addons → Aus ZIP-Datei installieren* (ggf. „Unbekannte Quellen“ erlauben).
-3. *Addons → Aus Repository installieren → Stemajs Repo*.
+2. Für die Kodi-Quelle (Dateimanager → Quelle hinzufügen) reicht die Kurz-URL `https://is.gd/stemajkodi` (leitet auf `https://stemaj.github.io/repo/`).
+3. In Kodi: *Addons → Aus ZIP-Datei installieren* (ggf. „Unbekannte Quellen“ erlauben).
+4. *Addons → Aus Repository installieren → Stemajs Repo*.
 
 ## Enthaltene Addons
 

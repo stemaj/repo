@@ -101,7 +101,7 @@ def localized(root, tag):
     return (els[0].text or "").strip() if els else ""
 
 
-def render_index(entries, repo_zip):
+def render_index(entries, repo_zip, short_url=None):
     items = "".join(
         f'<li><img src="{html.escape(e["icon"])}" width="48" height="48" alt=""> '
         f'<b>{html.escape(e["name"])}</b> {html.escape(e["version"])}<br>'
@@ -115,7 +115,8 @@ def render_index(entries, repo_zip):
         "<h1>Stemajs Kodi-Repository</h1>"
         f'<p>Installation: <a href="{repo_zip}">{repo_zip}</a> in Kodi über '
         "<i>Aus ZIP-Datei installieren</i> einspielen.</p>"
-        f"<h2>Addons</h2><ul>{items}</ul>\n"
+        + (f'<p>Kurz-URL für die Kodi-Quelle: <b>{html.escape(short_url)}</b></p>' if short_url else "")
+        + f"<h2>Addons</h2><ul>{items}</ul>\n"
     )
 
 
@@ -158,7 +159,7 @@ def build(out=DIST, fetch=fetch_release_zips):
     (out / ".nojekyll").write_text("")
     repo = entries[0]
     repo_zip = f"{REPO_ADDON}/{REPO_ADDON}-{repo['version']}.zip"
-    (out / "index.html").write_text(render_index(entries[1:], repo_zip), encoding="utf-8")
+    (out / "index.html").write_text(render_index(entries[1:], repo_zip, config.get("short_url")), encoding="utf-8")
     return [(e["id"], e["version"]) for e in entries]
 
 
