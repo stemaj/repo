@@ -1,7 +1,7 @@
 {
+  "keep_versions": 3,
   "addons": [
     {
-      "id": "plugin.video.landschleicher",
       "github": "stemaj/plugin.video.landschleicher"
     }
   ]

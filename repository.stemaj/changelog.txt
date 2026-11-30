@@ -1,0 +1,5 @@
+v1.0.1
+- Icon: GitHub-Profilbild
+
+v1.0.0
+- Neustart: Auslieferung über GitHub Pages
