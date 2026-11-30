@@ -19,9 +19,9 @@ Kodi-Addon-Repository, ausgeliefert über GitHub Pages: <https://stemaj.github.i
 - `addons.json` listet die Addons (GitHub-Repo je Addon). Es wird jeweils das neueste Release-ZIP verwendet (`<addon-id>-<version>.zip`).
 - `repository.stemaj/` ist der Quellcode des Repository-Addons.
 - `scripts/build_repo.py` prüft die ZIPs und erzeugt `dist/` (ZIPs, Icons, `addons.xml`, `addons.xml.md5`).
-- `.github/workflows/publish.yml` testet, baut und veröffentlicht `dist/` auf GitHub Pages (bei Push auf `master` und täglich).
+- `.github/workflows/publish.yml` testet, baut und veröffentlicht `dist/` auf GitHub Pages (nur manuell: Actions → Publish → Run workflow).
 
-Neues Addon aufnehmen: Eintrag in `addons.json` ergänzen und pushen. Neue Version: Release im Addon-Repo veröffentlichen, der nächste Lauf übernimmt sie (oder Workflow manuell starten).
+Neues Addon aufnehmen: Eintrag in `addons.json` ergänzen, pushen und den Workflow manuell starten. Neue Version: Release im Addon-Repo veröffentlichen, danach den Workflow manuell starten.
 
 Lokal bauen: `python scripts/build_repo.py` · Tests: `python -m unittest discover -s tests`
 
