@@ -89,6 +89,13 @@ def build(out=DIST, fetch=fetch_release_zip):
     (out / "addons.xml").write_bytes(data)
     (out / "addons.xml.md5").write_text(hashlib.md5(data).hexdigest(), encoding="ascii")
     (out / ".nojekyll").write_text("")
+    repo = roots[0]
+    link = f"{REPO_ADDON}/{REPO_ADDON}-{repo.get('version')}.zip"
+    (out / "index.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>Stemajs Kodi-Repository</title>'
+        f'<h1>Stemajs Kodi-Repository</h1><p><a href="{link}">{link}</a></p>\n',
+        encoding="utf-8",
+    )
     return [(r.get("id"), r.get("version")) for r in roots]
 
 
