@@ -20,6 +20,7 @@ Updates erhält Kodi danach automatisch, solange die automatische Aktualisierung
 | Addon | Beschreibung |
 |---|---|
 | [Landschleicher](https://github.com/stemaj/plugin.video.landschleicher) | Das Archiv der rbb-Reihe „1000 Landschleicher“ |
+| [Shaun das Schaf](https://github.com/stemaj/plugin.video.shaun) | Folgen von Shaun das Schaf aus den Mediatheken |
 
 ## Lizenz
 

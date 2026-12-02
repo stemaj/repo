@@ -4,6 +4,9 @@
   "addons": [
     {
       "github": "stemaj/plugin.video.landschleicher"
+    },
+    {
+      "github": "stemaj/plugin.video.shaun"
     }
   ]
 }
