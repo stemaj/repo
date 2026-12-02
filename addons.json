@@ -1,6 +1,5 @@
 {
   "keep_versions": 3,
-  "short_url": "https://is.gd/stemajkodi",
   "addons": [
     {
       "github": "stemaj/plugin.video.landschleicher"

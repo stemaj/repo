@@ -41,9 +41,12 @@ class BuildTest(unittest.TestCase):
             self.assertEqual((out / "addons.xml.md5").read_text(), hashlib.md5(data).hexdigest())
             self.assertIn(b'version="2.0.0"', data)
             self.assertNotIn(b'version="1.0.0"', data)
-            index = (out / "index.html").read_text(encoding="utf-8")
-            self.assertIn("repository.stemaj-1.0.1.zip", index)
-            self.assertIn("plugin.video.dummy/icon.png", index)
+            root_index = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="repository.stemaj/"', root_index)
+            self.assertIn('href="plugin.video.dummy/"', root_index)
+            addon_index = (addon / "index.html").read_text(encoding="utf-8")
+            self.assertIn('href="plugin.video.dummy-2.0.0.zip"', addon_index)
+            self.assertNotIn("http", root_index + addon_index)
 
     def test_id_mismatch_fails(self):
         with tempfile.TemporaryDirectory() as tmp:

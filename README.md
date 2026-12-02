@@ -6,8 +6,8 @@ Addons für Kodi (ab Version 19), bereitgestellt über <https://stemaj.github.io
 
 1. In Kodi unter *Einstellungen → System → Add-ons* „Unbekannte Quellen“ aktivieren.
 2. *Addons → Aus ZIP-Datei installieren* wählen. Beim ersten Mal die Quelle hinzufügen:
-   `https://is.gd/stemajkodi` (Kurz-URL für `https://stemaj.github.io/repo/`).
-3. Dort `repository.stemaj-1.0.1.zip` im Ordner `repository.stemaj` auswählen.
+   `https://stemaj.github.io/repo/`
+3. Dort im Ordner `repository.stemaj` die Datei `repository.stemaj-1.0.1.zip` auswählen.
 4. *Addons → Aus Repository installieren → Stemajs Repo* öffnen und das gewünschte Addon installieren.
 
 Alternativ das ZIP direkt herunterladen:

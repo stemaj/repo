@@ -18,7 +18,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 REPO_ADDON = "repository.stemaj"
-BASE_URL = "https://stemaj.github.io/repo/"
 
 
 def http_get(url, accept=None):
@@ -92,33 +91,12 @@ def write_addon(zip_bytes, addon_id, out, assets=True):
     return root
 
 
-def localized(root, tag):
-    """Bevorzugt de_DE, sonst den ersten Eintrag."""
-    els = list(root.iter(tag))
-    for lang in ("de_DE", "de"):
-        for el in els:
-            if el.get("lang") == lang and el.text:
-                return el.text.strip()
-    return (els[0].text or "").strip() if els else ""
-
-
-def render_index(entries, repo_zip, short_url=None):
-    # Absolute Links: Kodi löst relative Links gegen die Kurz-URL auf, nicht gegen das Weiterleitungsziel.
-    items = "".join(
-        f'<li><img src="{BASE_URL}{html.escape(e["icon"])}" width="48" height="48" alt=""> '
-        f'<b>{html.escape(e["name"])}</b> {html.escape(e["version"])}<br>'
-        f'{html.escape(e["summary"])}'
-        + (f' (<a href="{html.escape(e["github"])}">Quelle</a>)' if e["github"] else "")
-        + "</li>"
-        for e in entries
-    )
+def listing(title, names):
+    """Schlichte Verzeichnisliste mit relativen Links; nur so kann Kodi sie als Quelle durchsuchen."""
+    links = "\n".join(f'<a href="{html.escape(n)}">{html.escape(n)}</a><br>' for n in names)
     return (
-        '<!doctype html><meta charset="utf-8"><title>Stemajs Kodi-Repository</title>'
-        "<h1>Stemajs Kodi-Repository</h1>"
-        f'<p>Installation: <a href="{BASE_URL}{repo_zip}">{repo_zip}</a> in Kodi über '
-        "<i>Aus ZIP-Datei installieren</i> einspielen.</p>"
-        + (f'<p>Kurz-URL für die Kodi-Quelle: <b>{html.escape(short_url)}</b></p>' if short_url else "")
-        + f"<h2>Addons</h2><ul>{items}</ul>\n"
+        f'<!doctype html><meta charset="utf-8"><title>{html.escape(title)}</title>'
+        f"<h1>{html.escape(title)}</h1>\n<pre>\n{links}\n</pre>\n"
     )
 
 
@@ -140,16 +118,7 @@ def build(out=DIST, fetch=fetch_release_zips):
             parsed = write_addon(zip_bytes, addon_id_of(zip_bytes), out, assets=root is None)
             root = root if root is not None else parsed
         roots.append(root)
-        addon_id = root.get("id")
-        icon = (root.findtext(".//icon") or "").strip()
-        entries.append({
-            "name": root.get("name"),
-            "version": root.get("version"),
-            "summary": localized(root, "summary"),
-            "icon": f"{addon_id}/{icon}",
-            "github": f"https://github.com/{github}" if github else None,
-            "id": addon_id,
-        })
+        entries.append({"id": root.get("id"), "version": root.get("version")})
 
     addons = ET.Element("addons")
     addons.extend(roots)
@@ -159,9 +128,11 @@ def build(out=DIST, fetch=fetch_release_zips):
     (out / "addons.xml").write_bytes(data)
     (out / "addons.xml.md5").write_text(hashlib.md5(data).hexdigest(), encoding="ascii")
     (out / ".nojekyll").write_text("")
-    repo = entries[0]
-    repo_zip = f"{REPO_ADDON}/{REPO_ADDON}-{repo['version']}.zip"
-    (out / "index.html").write_text(render_index(entries[1:], repo_zip, config.get("short_url")), encoding="utf-8")
+    for e in entries:
+        zips = sorted(p.name for p in (out / e["id"]).glob("*.zip"))
+        (out / e["id"] / "index.html").write_text(listing(e["id"], zips), encoding="utf-8")
+    ids = [e["id"] + "/" for e in entries]
+    (out / "index.html").write_text(listing("Stemajs Kodi-Repository", ids), encoding="utf-8")
     return [(e["id"], e["version"]) for e in entries]
 
 
