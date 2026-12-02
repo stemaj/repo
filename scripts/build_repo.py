@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 REPO_ADDON = "repository.stemaj"
+BASE_URL = "https://stemaj.github.io/repo/"
 
 
 def http_get(url, accept=None):
@@ -102,8 +103,9 @@ def localized(root, tag):
 
 
 def render_index(entries, repo_zip, short_url=None):
+    # Absolute Links: Kodi löst relative Links gegen die Kurz-URL auf, nicht gegen das Weiterleitungsziel.
     items = "".join(
-        f'<li><img src="{html.escape(e["icon"])}" width="48" height="48" alt=""> '
+        f'<li><img src="{BASE_URL}{html.escape(e["icon"])}" width="48" height="48" alt=""> '
         f'<b>{html.escape(e["name"])}</b> {html.escape(e["version"])}<br>'
         f'{html.escape(e["summary"])}'
         + (f' (<a href="{html.escape(e["github"])}">Quelle</a>)' if e["github"] else "")
@@ -113,7 +115,7 @@ def render_index(entries, repo_zip, short_url=None):
     return (
         '<!doctype html><meta charset="utf-8"><title>Stemajs Kodi-Repository</title>'
         "<h1>Stemajs Kodi-Repository</h1>"
-        f'<p>Installation: <a href="{repo_zip}">{repo_zip}</a> in Kodi über '
+        f'<p>Installation: <a href="{BASE_URL}{repo_zip}">{repo_zip}</a> in Kodi über '
         "<i>Aus ZIP-Datei installieren</i> einspielen.</p>"
         + (f'<p>Kurz-URL für die Kodi-Quelle: <b>{html.escape(short_url)}</b></p>' if short_url else "")
         + f"<h2>Addons</h2><ul>{items}</ul>\n"
